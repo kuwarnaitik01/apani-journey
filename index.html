@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apani Journey – Car with driver from Shahada</title>
+<meta name="description" content="Book a Swift Dzire or Ertiga with a driver from Shahada for trips across India.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e0f12'/><circle cx='16' cy='16' r='5' fill='%2310a463'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* Apani Journey styles */
+:root{
+  --ink:#0e0f12;
+  --text:#3a3f47;
+  --muted:#6b7280;
+  --line:#e4e5e8;
+  --surface:#f5f5f4;
+  --green:#0a7a4a;
+  --green-soft:#e6f4ec;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:#fff;line-height:1.6;font-size:16px;overflow-x:hidden}
+h1,h2,h3{color:var(--ink);line-height:1.1;letter-spacing:-.025em;font-weight:800}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.container{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:16px;height:16px}
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:800;font-size:1.4rem;letter-spacing:-.03em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:3px}
+.brand i{display:block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-top:6px}
+.nav{display:flex;align-items:center;gap:2px;list-style:none}
+.nav a{display:block;padding:8px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none;transition:background .15s}
+.nav a:hover{background:#ececea}
+.nav a:active{transform:scale(.97)}
+.nav a[aria-current=page]{background:var(--ink);color:#fff}
+.nav a.book{background:var(--green);color:#fff;margin-left:8px}
+.nav a.book:hover{background:#086640}
+.nav a.book[aria-current=page]{background:#065c37;color:#fff;box-shadow:0 0 0 3px var(--green-soft)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;place-items:center}
+.burger:hover{background:var(--surface)}
+.page{display:none}
+.page.active{display:block}
+.page-head{padding:56px 0 28px}
+.page-head h1{font-size:clamp(2rem,4vw,2.9rem)}
+.page-head p{margin-top:12px;max-width:60ch;color:var(--muted);font-size:1.08rem}
+.section{padding:72px 0}
+.section h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:10px;border:0;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2a2d33}
+.btn-light{background:var(--surface);color:var(--ink)}
+.btn-light:hover{background:#e8e8e6}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:#ececea}
+.btn-block{width:100%}
+.field{display:block}
+.field>span{display:block;font-size:.84rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+.field input,.field select{width:100%;height:48px;padding:0 14px;background:var(--surface);border:1px solid transparent;border-radius:10px;outline:0;transition:background .15s}
+.field input:focus,.field select:focus{background:#fff;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.row2 .field{min-width:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);padding:4px;border-radius:999px;margin-bottom:14px}
+.seg button{border:0;background:transparent;height:40px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.hero > *{min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:64px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(2.5rem,5.2vw,4rem)}
+.lede{font-size:1.15rem;margin:16px 0 28px;max-width:44ch}
+.trip-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 32px rgba(14,15,18,.08)}
+.route-stack{position:relative;margin-bottom:14px}
+.route-stack::after{content:"";position:absolute;left:22px;top:31px;height:50px;width:2px;background:var(--ink)}
+.stop{display:flex;align-items:center;position:relative;background:var(--surface);border-radius:10px;height:52px;padding:0 56px 0 44px;cursor:text;transition:background .15s}
+.stop+.stop{margin-top:8px}
+.stop::before{content:"";position:absolute;left:18px;top:50%;width:10px;height:10px;transform:translateY(-50%);background:var(--ink);border-radius:50%;z-index:1}
+.stop.to::before{border-radius:2px}
+.stop input{width:100%;height:100%;background:transparent;border:0;outline:0;font-weight:600}
+.stop:focus-within{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.swap{position:absolute;right:12px;top:56px;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;z-index:2;transition:background .15s}
+.swap:hover{background:var(--surface)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{display:grid;grid-template-columns:28px 1fr;gap:14px}
+.trust .ic{color:var(--green);width:26px;height:26px;margin-top:2px}
+.trust h3{font-size:1.05rem;letter-spacing:-.01em;margin-bottom:2px}
+.trust p{font-size:.95rem;color:var(--muted)}
+.fine-note{font-size:.88rem;color:var(--muted);margin-top:12px;text-align:center}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.way{background:var(--surface);border-radius:20px;padding:40px;display:flex;flex-direction:column;align-items:flex-start}
+.way h3{font-size:1.7rem;margin-bottom:12px}
+.way p{margin-bottom:28px;max-width:44ch}
+.way .btn{margin-top:auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px;list-style:none}
+.steps li{border-top:2px solid var(--ink);padding-top:20px}
+.steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:.95rem;margin-bottom:16px}
+.steps h3{font-size:1.25rem;margin-bottom:8px}
+.steps p{color:var(--muted)}
+.faq-wrap{max-width:780px}
+details.faq{border-top:1px solid var(--line)}
+details.faq:last-of-type{border-bottom:1px solid var(--line)}
+details.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:700;color:var(--ink);font-size:1.08rem}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary .ic{transition:transform .2s}
+details.faq[open] summary .ic{transform:rotate(180deg)}
+details.faq .ans{padding:0 40px 22px 0;color:var(--muted)}
+.cta{background:var(--ink);border-radius:24px;padding:64px;display:flex;justify-content:space-between;align-items:center;gap:32px;margin-bottom:72px}
+.cta h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.7rem);max-width:16ch}
+.cta p{color:#b6b9c0;margin-top:12px;max-width:44ch}
+.form-card{max-width:760px;border:1px solid var(--line);border-radius:20px;padding:32px;margin-bottom:72px}
+.form-card h3{font-size:1.15rem;letter-spacing:-.01em;margin:28px 0 14px}
+.form-card h3:first-of-type{margin-top:0}
+.form-card .btn{margin-top:12px}
+.stepper{display:flex;gap:8px;list-style:none;margin-bottom:26px}
+.stepper li{flex:1;display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--muted);padding-top:10px;border-top:3px solid var(--line)}
+.stepper li i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface);font-size:.78rem}
+.stepper li.on,.stepper li.done{color:var(--ink);border-top-color:var(--ink)}
+.stepper li.on i,.stepper li.done i{background:var(--ink);color:#fff}
+.step h3{margin:0 0 14px}
+.nav-row{display:flex;gap:10px;margin-top:12px}
+.nav-row .btn{flex:1;margin-top:0}
+.nav-row .btn-light{flex:0 0 120px}
+.summary{margin-bottom:16px}
+.summary div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.summary div:last-child{border-bottom:1px solid var(--line)}
+.summary dt{color:var(--muted)}
+.summary dd{font-weight:700;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.driver-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px;margin-bottom:72px}
+.driver{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;gap:16px}
+.driver h3{font-size:1.15rem;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tags span{background:var(--surface);font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;color:var(--ink)}
+.rows>div{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows .ic{width:28px;height:28px;color:var(--ink)}
+.rows h3{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:4px}
+.rows p{color:var(--muted)}
+footer{background:var(--ink);color:#b6b9c0;padding:56px 0 28px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer .brand{color:#fff;margin-bottom:12px}
+footer h4{color:#fff;margin-bottom:12px;font-size:1rem}
+footer a{display:block;text-decoration:none;padding:4px 0;cursor:pointer}
+footer a:hover{color:#fff}
+footer p{max-width:36ch}
+.fbot{margin-top:40px;padding-top:20px;border-top:1px solid #2c2f36;font-size:.85rem}
+@media(max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:36px}
+  .cta{flex-direction:column;align-items:flex-start;padding:40px 28px}
+  .burger{display:grid}
+  .nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 24px 20px;gap:2px}
+  .nav.open{display:flex}
+  .nav a{padding:14px 12px;border-radius:10px}
+  .nav a.book{margin:8px 0 0;text-align:center}
+  body{padding-bottom:70px}
+}
+@media(max-width:700px){
+  .container{width:calc(100% - 32px)}
+  .section{padding:52px 0}
+  .page-head{padding:36px 0 20px}
+  .trust,.steps,.ways{grid-template-columns:1fr}
+  .trust{gap:24px}
+  .steps{gap:28px}
+  .way{padding:28px}
+  .form-card{padding:22px 18px}
+  .nav-row .btn-light{flex-basis:96px}
+  .fgrid{grid-template-columns:1fr}
+  .driver{flex-direction:column}
+  .field input,.field select,.stop input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+.hero{grid-template-columns:minmax(0,560px);justify-content:center;text-align:center}
+.hero .lede{margin-inline:auto}
+.hero form{text-align:left}
+#book .page-head{text-align:center}
+#book .page-head p{margin-inline:auto}
+#book .form-card{max-width:560px;margin-inline:auto}
+.stack{display:grid;gap:14px;margin-bottom:14px}
+.form-card .step h3{margin:4px 0 14px}
+.form-card .step .row2+h3,.form-card .step .stack+h3{margin-top:24px}
+@media(max-width:700px){
+  #b-car,#b-pax{width:100%}
+  .row2:has(#b-car){grid-template-columns:minmax(0,1fr)}
+  .stepper li{flex-direction:column;align-items:flex-start;gap:4px;font-size:.8rem;line-height:1.3}
+}
+.chosen{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border-radius:10px;padding:14px 16px;margin-bottom:16px;color:var(--ink)}
+.chosen b{overflow-wrap:anywhere;min-width:0}
+.chosen button{border:0;background:none;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline}
+@media(min-width:981px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:72px;text-align:left;min-height:calc(100vh - 220px);padding:48px 0 56px}
+  .hero>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;grid-template-rows:auto auto;align-content:center;align-items:start}
+  .hero h1{grid-column:1;grid-row:1;align-self:end;font-size:clamp(3rem,5vw,4.5rem)}
+  .hero .lede{grid-column:1;grid-row:2;margin:20px 0 0;font-size:1.25rem}
+  .hero form{grid-column:2;grid-row:1/3;align-self:center;padding:28px}
+  #book .page-head{padding:36px 0 20px}
+  #book .form-card{max-width:680px}
+}
+@media(min-width:981px){
+  .hero h1{font-size:clamp(2.25rem,3.8vw,3.4rem)}
+  .hero h1 .nm{white-space:nowrap}
+}
+#q-continue{background:var(--green);color:#fff}
+#q-continue:hover{background:#086640}
+@media(min-width:981px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:48px}
+  .hero h1{font-size:clamp(2rem,3.4vw,3.2rem)}
+  .hero form{padding:36px;border-radius:20px}
+  #quickSeg{margin-bottom:22px}
+  #quickSeg button{height:52px;font-size:1.1rem}
+  .hero .stop{height:68px;font-size:1.15rem}
+  .hero .route-stack{margin-bottom:22px}
+  .hero .route-stack::after{top:39px;height:66px}
+  .hero .swap{top:72px;width:42px;height:42px}
+  #q-continue{min-height:62px;font-size:1.15rem}
+}
+.btn-dark,.cta .btn-white{background:var(--green);color:#fff}
+.btn-dark:hover,.cta .btn-white:hover{background:#086640}
+body{padding-bottom:0}
+</style>
+</head>
+<body>
+
+<!-- Icon set -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10.5l6.5 1M20.5 10.5l-6.5 1M12 14v7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container bar">
+    <a href="#home" class="brand" data-go="home" aria-label="Apani Journey home">Apani Journey<i></i></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <ul class="nav" id="nav">
+      <li><a href="#home" data-go="home">Home</a></li>
+      <li><a href="#cars" data-go="cars">Our cars</a></li>
+      <li><a href="#pricing" data-go="pricing">Pricing</a></li>
+      <li><a href="#safety" data-go="safety">Safety</a></li>
+      <li><a href="#contact" data-go="contact">Contact</a></li>
+      <li><a href="#book" data-go="book" class="book">Book a ride</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="page active">
+  <div class="container">
+
+    <div class="hero">
+      <div>
+        <h1>Go with <span class="nm">Apani Journey</span><br>anytime, anywhere.</h1>
+        <p class="lede">Swift Dzire or Ertiga with a driver, from Shahada to any city and back to Shahada.</p>
+
+        <form class="trip-card" id="quickForm" novalidate>
+          <div class="seg" id="quickSeg">
+            <button type="button" class="on" data-dir="out" aria-pressed="true">From Shahada</button>
+            <button type="button" data-dir="in" aria-pressed="false">To Shahada</button>
+          </div>
+          <div class="route-stack">
+            <label class="stop from"><span class="sr">From</span><input id="q-from" list="cities" autocomplete="off" placeholder="Enter city name"></label>
+            <label class="stop to"><span class="sr">To</span><input id="q-to" list="cities" autocomplete="off" placeholder="Enter city name"></label>
+            <button type="button" class="swap" id="q-swap" aria-label="Swap pickup and drop-off"><svg class="ic sm"><use href="#i-swap"/></svg></button>
+          </div>
+          <a href="#book" class="btn btn-dark btn-block" id="q-continue" data-go="book">Continue to booking</a>
+        </form>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div><svg class="ic"><use href="#i-pin"/></svg><span><h3>Based in Shahada</h3><p>Local pickup, with trips across India.</p></span></div>
+      <div><svg class="ic"><use href="#i-wheel"/></svg><span><h3>Experienced drivers</h3><p>Polite and punctual on highways and city roads.</p></span></div>
+      <div><svg class="ic"><use href="#i-check"/></svg><span><h3>Maintained cars</h3><p>Cleaned and regularly serviced Dzire and Ertiga.</p></span></div>
+    </div>
+
+    <div class="section">
+      <h2>Two ways to book</h2>
+      <div class="ways">
+        <div class="way">
+          <h3>Leaving Shahada</h3>
+          <p>Our car and driver pick you up in Shahada and take you to your destination.</p>
+          <a href="#book" class="btn btn-dark" data-go="book" data-dir="out">Book from Shahada</a>
+        </div>
+        <div class="way">
+          <h3>Coming home to Shahada</h3>
+          <p>Travelling back for a wedding, festival or family visit? Request a pickup from your city.</p>
+          <a href="#book" class="btn btn-dark" data-go="book" data-dir="in">Book to Shahada</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>1</b><h3>Tell us about the trip</h3><p>Route, date, time and car.</p></li>
+        <li><b>2</b><h3>Send it on WhatsApp</h3><p>Your details are filled into the message for you.</p></li>
+        <li><b>3</b><h3>Get confirmation</h3><p>We confirm your price and car availability.</p></li>
+      </ol>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <h2>Questions</h2>
+      <div class="faq-wrap" style="margin-top:24px">
+        <details class="faq"><summary>Do you provide the car?<svg class="ic"><use href="#i-chev"/></svg></summary><div class="ans">Yes. You book a car and driver together.</div></details><details class="faq"><summary>Is my booking confirmed instantly?<svg class="ic"><use href="#i-chev"/></svg></summary><div class="ans">No. It is a request until the owner confirms it on WhatsApp.</div></details><details class="faq"><summary>How much will my trip cost?<svg class="ic"><use href="#i-chev"/></svg></summary><div class="ans">We share the price on WhatsApp based on your route, dates and car.</div></details><details class="faq"><summary>Can I book a round trip?<svg class="ic"><use href="#i-chev"/></svg></summary><div class="ans">Yes. Choose Round trip and enter your return date.</div></details>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Planning a trip home?</h2>
+        <p>Tell us your route and date. We'll confirm on WhatsApp.</p>
+      </div>
+      <a href="#book" class="btn btn-white" data-go="book">Book a ride</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= BOOK ================= -->
+<section id="book" class="page">
+  <div class="container">
+    <div class="page-head"><h1>Book a ride</h1><p>Share your trip details and send the request on WhatsApp.</p></div>
+    <form class="form-card" id="bookForm" novalidate>
+      <ol class="stepper" id="stepper"><li class="on"><i>1</i>Date &amp; car</li><li><i>2</i>Your details</li></ol>
+
+      <div class="step" data-step="1">
+        <div class="chosen" id="chosen" hidden><b id="chosen-route"></b><button type="button" id="chosen-edit">Change</button></div>
+        <h3 id="way-title">Which way are you travelling?</h3>
+        <div class="seg" id="bookSeg">
+          <button type="button" class="on" data-dir="out" aria-pressed="true">From Shahada</button>
+          <button type="button" data-dir="in" aria-pressed="false">To Shahada</button>
+        </div>
+        <div class="stack">
+          <label class="field"><span id="b-city-label">Going to</span><input type="text" id="b-city" list="cities" required autocomplete="off" placeholder="City name"></label>
+        </div>
+        <h3>When do you want to travel?</h3>
+        <div class="seg" id="tripSeg">
+          <button type="button" class="on" data-trip="one" aria-pressed="true">One-way</button>
+          <button type="button" data-trip="round" aria-pressed="false">Round trip</button>
+        </div>
+        <div class="row2">
+          <label class="field"><span>Pickup date</span><input type="date" id="b-date" required></label>
+          <label class="field"><span>Pickup time</span><input type="time" id="b-time" value="07:00" required></label>
+        </div>
+        <div class="stack" id="b-return-wrap" hidden><label class="field"><span>Return date</span><input type="date" id="b-return"></label></div>
+        <h3>Choose your car</h3>
+        <div class="row2">
+          <label class="field"><span>Car</span><select id="b-car"><option>Swift Dzire (4 seats)</option><option>Maruti Ertiga (6 seats)</option></select></label>
+          <label class="field"><span>Passengers</span><input type="number" id="b-pax" required min="1" max="4" step="1" value="1" inputmode="numeric"></label>
+        </div>
+        <div class="nav-row"><button type="button" class="btn btn-dark" data-next>Next</button></div>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <h3>How can we reach you?</h3>
+        <div class="stack">
+          <label class="field"><span id="b-pickup-label">Pickup area in Shahada</span><input type="text" id="b-area" placeholder="Area or landmark (optional)"></label>
+          <label class="field"><span>Your name</span><input type="text" id="b-name" required autocomplete="name" placeholder="Full name"></label>
+          <label class="field"><span>Phone number</span><input type="tel" id="b-phone" required autocomplete="tel" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile number"></label>
+        </div>
+        <h3>Your trip</h3>
+        <dl class="summary" id="summary"></dl>
+        <div class="nav-row"><button type="button" class="btn btn-light" data-back>Back</button><button type="button" class="btn btn-dark" data-send>Send on WhatsApp</button></div>
+      </div>
+      <p class="fine-note">The owner confirms availability and the final fare.</p>
+    </form>
+  </div>
+</section>
+
+<section id="cars" class="page"><div class="container">
+<div class="page-head"><h1>Our cars</h1><p>Every booking includes a driver.</p></div>
+<div class="driver-grid">
+<article class="driver"><div><h3>Maruti Suzuki Swift Dzire</h3><div class="tags"><span>4 passengers</span><span>AC/Non AC</span></div><a href="#book" class="btn btn-dark" data-go="book" data-car="0">Book this car</a></div></article>
+<article class="driver"><div><h3>Maruti Suzuki Ertiga</h3><div class="tags"><span>6 passengers</span><span>AC/Non AC</span></div><a href="#book" class="btn btn-dark" data-go="book" data-car="1">Book this car</a></div></article>
+</div></div></section>
+
+<section id="pricing" class="page"><div class="container">
+<div class="page-head"><h1>Pricing</h1><p>The owner shares your fare directly. Send your route, dates and car to get a price.</p></div>
+<a href="#book" class="btn btn-dark" data-go="book" style="margin-bottom:72px">Check price</a>
+</div></section>
+
+<section id="safety" class="page"><div class="container">
+<div class="page-head"><h1>Safety</h1><p>Before you travel.</p></div>
+<div class="rows" style="max-width:760px;margin-bottom:72px">
+<div><svg class="ic"><use href="#i-chat"/></svg><span><h3>Confirm the details</h3><p>Ask for the driver's name, phone number and car number before pickup.</p></span></div>
+<div><svg class="ic"><use href="#i-pin"/></svg><span><h3>Share your trip</h3><p>Send your live location on WhatsApp to family during the journey.</p></span></div>
+</div></div></section>
+
+<section id="contact" class="page"><div class="container">
+<div class="page-head"><h1>Contact</h1><p>Send us your trip details on WhatsApp.</p></div>
+<div class="rows" style="max-width:760px;margin-bottom:72px">
+<div><svg class="ic"><use href="#i-pin"/></svg><span><h3>Based in</h3><p>Shahada, Dist. Nandurbar, Maharashtra</p></span></div>
+<div><svg class="ic"><use href="#i-phone"/></svg><span><h3>WhatsApp</h3><p><a href="#book" data-go="book">Send a ride request</a></p></span></div>
+</div></div></section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div><a class="brand" href="#home" data-go="home">Apani Journey<i></i></a><p>Car with driver, from Shahada to all over India.</p></div>
+      <div><h4>Book</h4><a href="#book" data-go="book">Book a ride</a><a href="#cars" data-go="cars">Our cars</a><a href="#pricing" data-go="pricing">Pricing</a></div>
+      <div><h4>Company</h4><a href="#safety" data-go="safety">Safety</a><a href="#contact" data-go="contact">Contact</a></div>
+    </div>
+    <div class="fbot">© 2026 Apani Journey.</div>
+  </div>
+</footer>
+
+<datalist id="cities"></datalist>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* City suggestions shown in the input boxes */
+const BASE = ['Ahmedabad','Bengaluru','Bhopal','Chennai','Delhi','Hyderabad','Indore','Jaipur','Kolkata','Lucknow','Mumbai','Nagpur','Nashik','Pune','Surat','Vadodara'];
+const setOptions = list => { $('#cities').innerHTML = list.map(c => `<option value="${c.replace(/"/g,'&quot;')}">`).join(''); };
+setOptions(BASE);
+
+
+/* ============ Navigation ============ */
+const pages = $$('.page');
+const navLinks = $$('#nav a');
+function showPage(id){
+  if(!document.getElementById(id)) id = 'home';
+  pages.forEach(p => p.classList.toggle('active', p.id === id));
+  navLinks.forEach(a => a.dataset.go === id ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  closeMenu();
+  try{ window.scrollTo({top:0}); }catch(err){}
+}
+function closeMenu(){
+  $('#nav').classList.remove('open');
+  $('#burger').setAttribute('aria-expanded','false');
+  $('#burger').innerHTML = '<svg class="ic"><use href="#i-menu"/></svg>';
+}
+$('#burger').onclick = () => {
+  const open = $('#nav').classList.toggle('open');
+  $('#burger').setAttribute('aria-expanded', open);
+  $('#burger').innerHTML = `<svg class="ic"><use href="#${open ? 'i-close' : 'i-menu'}"/></svg>`;
+};
+document.addEventListener('click', e => {
+  const link = e.target.closest('[data-go]');
+  if(!link) return;
+  e.preventDefault();
+  if(link.dataset.dir) setBookDir(link.dataset.dir);
+  showPage(link.dataset.go);
+  try{ history.pushState(null, '', '#' + link.dataset.go); }catch(err){ /* previews can block this; navigation still works */ }
+});
+window.addEventListener('popstate', () => showPage(location.hash.slice(1) || 'home'));
+
+/* ============ Quick booking card ============ */
+let qDir = 'out', qCity = '';
+const qFrom = $('#q-from'), qTo = $('#q-to');
+function renderQuick(){
+  const out = qDir === 'out';
+  $$('#quickSeg button').forEach(b => { const on = b.dataset.dir === qDir; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  qFrom.value = out ? 'Shahada' : qCity;
+  qTo.value   = out ? qCity : 'Shahada';
+  qFrom.readOnly = out; qTo.readOnly = !out;
+  qFrom.setCustomValidity(''); qTo.setCustomValidity('');
+  qFrom.placeholder = 'Enter city name'; qTo.placeholder = 'Enter city name';
+}
+[qFrom, qTo].forEach(inp => inp.required = true);
+$('#quickSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; qDir = b.dataset.dir; renderQuick(); });
+$('#q-swap').onclick = () => { qDir = qDir === 'out' ? 'in' : 'out'; renderQuick(); };
+[qFrom, qTo].forEach(inp => inp.addEventListener('input', () => { qCity = inp.value; inp.setCustomValidity(''); }));
+/* Continue to booking: a link like the menu items, so it works everywhere. */
+$('#q-continue').addEventListener('click', e => {
+  const cityBox = qDir === 'out' ? qTo : qFrom;
+  qCity = cityBox.value.trim();   /* read what is on screen right now */
+  if(!qCity){
+    e.preventDefault(); e.stopPropagation();   /* stay on this page */
+    cityBox.setCustomValidity('Please enter the city name');
+    cityBox.reportValidity();
+    return;
+  }
+  setBookDir(qDir);
+  $('#b-city').value = qCity;
+  showChosen();
+  goStep(1);
+});
+$('#quickForm').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); $('#q-continue').click(); } });
+$('#quickForm').addEventListener('submit', e => e.preventDefault());
+
+/* ============ Booking form direction ============ */
+/* If the city is already known, show the route instead of asking again */
+function showChosen(on = true){
+  const city = $('#b-city').value.trim(), hide = on && !!city;
+  $('#chosen').hidden = !hide;
+  $('#way-title').hidden = $('#bookSeg').hidden = $('#b-city').closest('.field').hidden = hide;
+  $('#chosen-route').textContent = bDir === 'out' ? `Shahada → ${city}` : `${city} → Shahada`;
+}
+$('#chosen-edit').onclick = () => { showChosen(false); $('#b-city').focus(); };
+let bDir = 'out';
+function setBookDir(d){
+  bDir = d;
+  $$('#bookSeg button').forEach(b => { const on = b.dataset.dir === d; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('#b-city-label').textContent = d === 'out' ? 'Going to' : 'Coming from';
+  $('#b-pickup-label').textContent = d === 'out' ? 'Pickup area in Shahada' : 'Pickup area in that city';
+  if(!$('#chosen').hidden) showChosen();
+}
+$('#bookSeg').addEventListener('click', e => { const b = e.target.closest('button'); if(b) setBookDir(b.dataset.dir); });
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OWNER_NUMBER = "919890075320"; /* owner's WhatsApp number */
+const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
+$('#b-date').min = $('#b-return').min = today;
+/* Return date can't be before pickup date */
+$('#b-date').addEventListener('change', () => {
+  const d = $('#b-date').value, r = $('#b-return');
+  r.min = d || today;
+  if(r.value && r.value < r.min) r.value = '';
+});
+
+/* ---- Booking steps ---- */
+let bStep = 1, bTrip = 'one';
+function setTrip(t){
+  bTrip = t;
+  $$('#tripSeg button').forEach(x => { const on = x.dataset.trip === t; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  $('#b-return-wrap').hidden = t !== 'round';
+  $('#b-return').required = t === 'round';
+  /* Round trip: return date sits beside pickup date, and pickup time moves below */
+  const time = $('#b-time').closest('.field'), ret = $('#b-return').closest('.field');
+  const row = $('#b-date').closest('.row2'), below = $('#b-return-wrap');
+  below.hidden = false;
+  if(t === 'round'){ row.append(ret); below.append(time); }
+  else { row.append(time); below.append(ret); below.hidden = true; }
+  if(bStep === 2) renderSummary();
+}
+$('#tripSeg').addEventListener('click', e => { const x = e.target.closest('button'); if(x) setTrip(x.dataset.trip); });
+function goStep(n){
+  bStep = n;
+  $$('#bookForm .step').forEach(el => { el.hidden = +el.dataset.step !== n; });
+  $$('#stepper li').forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.toggle('done', i + 1 < n); });
+  if(n === 2) renderSummary();
+  try{ $('#bookForm').scrollIntoView({block:'start'}); }catch(err){}
+}
+function stepValid(n){
+  for(const inp of $$(`#bookForm .step[data-step="${n}"] [required]`)){ if(!inp.reportValidity()) return false; }
+  return true;
+}
+const showDate = v => v ? new Date(v + 'T00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) : '';
+function renderSummary(){
+  const out = bDir === 'out', city = $('#b-city').value.trim(), round = bTrip === 'round';
+  const when = !$('#b-date').value ? '' : new Date($('#b-date').value + 'T00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) + ', ' + $('#b-time').value;
+  const area = $('#b-area').value.trim();
+  const rows = [
+    ['Route', out ? `Shahada to ${city}` : `${city} to Shahada`],
+    ['Pickup', area || (out ? 'Shahada' : city)],
+    ['When', when],
+    ['Trip', round ? 'Round trip' : 'One-way'],
+    ...(round ? [['Return date', showDate($('#b-return').value)]] : []),
+    ['Car', $('#b-car').value.trim()],
+    ['Passengers', $('#b-pax').value],
+    ['Contact', `${$('#b-name').value.trim()}, ${$('#b-phone').value.trim()}`]
+  ];
+  $('#summary').innerHTML = rows.filter(r => r[0] !== 'Contact').map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+}
+$('#bookForm').addEventListener('click', e => {
+  const btn = e.target.closest('[data-next],[data-back],[data-send]');
+  if(!btn) return;
+  if(btn.hasAttribute('data-back')) return goStep(bStep - 1);
+  if(!stepValid(bStep)) return;
+  if(btn.hasAttribute('data-next')) return goStep(bStep + 1);
+  for(const n of [1]){ if(!$$(`#bookForm .step[data-step="${n}"] [required]`).every(i => i.checkValidity())){ goStep(n); stepValid(n); return; } }
+  renderSummary();
+  const text = ['*NEW BOOKING REQUEST - APANI JOURNEY*', ...$$('#summary div').map(d => `${d.children[0].textContent}: ${d.children[1].textContent}`), `Contact: ${$('#b-name').value.trim()}, ${$('#b-phone').value.trim()}`].join('\n');
+  window.open(`https://wa.me/${OWNER_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+});
+$('#bookForm').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); const n = $(`#bookForm .step[data-step="${bStep}"] [data-next]`); if(n) n.click(); }
+});
+$('#bookForm').addEventListener('submit', e => e.preventDefault());
+/* Passenger limit follows the selected car */
+const setPaxLimit = () => { $('#b-pax').max = $('#b-car').selectedIndex === 1 ? 6 : 4; };
+$('#b-car').addEventListener('change', setPaxLimit);
+
+/* ============ Init ============ */
+renderQuick();
+setBookDir('out');
+$$('[data-car]').forEach(a => a.addEventListener('click', () => { $('#b-car').selectedIndex = +a.dataset.car; setPaxLimit(); goStep(1); }));
+showPage(location.hash.slice(1) || 'home');
+</script>
+</body>
+</html>
